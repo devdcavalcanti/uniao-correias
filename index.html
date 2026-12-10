@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>União Correias Demo Vídeo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  fábrica séria e prática: fala com quem tem linha de produção parada
+   IDEA   a própria esteira modular da fábrica, vista de perto, fazendo a curva que é o diferencial da casa
+   PICTURE vídeo contínuo em loop: do rolo de correia até a esteira fazendo a curva
+   COLOUR azul-marinho do logo #0f2a5a dominante, aço claro, vermelho do "U" #c8102e como acento
+   TYPE   Barlow Condensed 800 nos títulos (letreiro industrial) + Barlow no texto
+   LAYOUT cena em tela cheia; faixas largas; catálogo em grade; configurador em duas colunas, empilha abaixo de 760px */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#0b1222);--bg2:light-dark(#ffffff,#111a2e);--ink:light-dark(#0f1a2c,#eef1f6);--mut:light-dark(#566075,#a3adc0);--line:light-dark(#dde1e8,#25304a);--navy:#0f2a5a;--red:#c8102e;--red2:#e3223f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:22px;font-weight:700}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(52px,7vw,104px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--red);color:#fff;font:700 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--red2)}
+:focus-visible{outline:3px solid #6ea8ff;outline-offset:3px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:linear-gradient(#08142cf0,#08142c00);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.mono{font:800 26px/1 "Barlow Condensed",sans-serif;letter-spacing:-.04em}.mono b{color:#ff4058}
+.logo span{font:700 17px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.logo small{display:block;font:500 12px Barlow,sans-serif;color:#c3cbe0;letter-spacing:0}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:15px;color:#d4dbea}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:#fff}
+.nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:860px){.nav ul{display:none}}
+</style>
+<nav class="nav">
+  <a class="logo" href="#topo"><span class="mono">U<b>C</b></span><span>UNIÃO CORREIAS<small>Correias industriais · Recife</small></span></a>
+  <ul>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#curvas">Correias curvas</a></li>
+    <li><a href="#orcamento">Orçamento</a></li>
+    <li><a href="#como">Como funciona</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a class="btn" href="#orcamento">Pedir orçamento</a>
+</nav>
+
+<style>
+.hero{position:relative;height:100svh;min-height:560px;background:#08142c}
+.stage{position:absolute;inset:0;overflow:hidden;background:#08142c}
+.stage video{position:absolute;display:block}
+.bgv{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.45)}
+.fgv{inset:0;width:100%;height:100%;object-fit:cover}
+.fade{position:absolute;inset:0;background:#08142c;opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,#08142caa 0,#08142c00 24%,#08142c00 50%,#08142cdd 100%)}
+.cap{z-index:2;position:absolute;left:max(5vw,16px);bottom:max(9vh,52px);max-width:min(640px,90vw);color:#fff;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.cap.on{opacity:1;transform:none}
+.cap h1{font-size:clamp(44px,7vw,88px);text-shadow:0 2px 30px #000a}
+.cap p{margin-top:14px;font-size:clamp(17px,1.6vw,20px);color:#e3e8f2;text-shadow:0 1px 14px #000c}
+.cap .btn{margin-top:22px}
+.dots{position:absolute;z-index:2;left:max(5vw,16px);bottom:24px;display:flex;gap:8px}
+.dots i{width:28px;height:4px;border-radius:2px;background:#ffffff40}.dots i.on{background:#ff4058}
+.pause{position:absolute;z-index:2;right:max(5vw,16px);bottom:20px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff50;background:#08142c99;color:#fff;font:600 14px Barlow,sans-serif;cursor:pointer}
+@media(min-width:900px) and (min-aspect-ratio:1/1){.fgv{left:auto;right:max(7vw,40px);top:4vh;height:92vh;width:auto;aspect-ratio:9/16;border-radius:18px;box-shadow:0 20px 60px #000a}.stage::after{background:linear-gradient(90deg,#08142ccc 0,#08142c00 55%)}}
+@media(max-width:899px),(max-aspect-ratio:1/1){.bgv{display:none!important}}
+</style>
+<header class="hero" id="topo">
+  <div class="stage">
+    <video class="bgv" src="cena.mp4" poster="poster.webp" muted autoplay loop playsinline aria-hidden="true"></video>
+    <video class="fgv" id="vid" src="cena.mp4" poster="poster.webp" muted autoplay playsinline aria-label="Vídeo: a correia sai do rolo na oficina, vira esteira e faz uma curva de 90 graus levando caixas vermelhas"></video>
+    <div class="fade" id="fade"></div>
+    <div class="cap c1 on">
+      <h1>Correia parada é linha parada.</h1>
+      <p>Fabricamos, emendamos e consertamos correias industriais sob medida, em Recife, desde 2010.</p>
+    </div>
+    <div class="cap c2">
+      <h1>Do PVC à borracha, na medida da sua máquina.</h1>
+      <p>Correias transportadoras, sincronizadas, em V, redondas e modulares. Vulcanizadas ou com grampos.</p>
+    </div>
+    <div class="cap c3">
+      <h1>Uma das primeiras do Nordeste em correias curvas.</h1>
+      <a class="btn" href="#orcamento">Montar meu orçamento →</a>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <button class="pause" id="pause" type="button">Pausar vídeo</button>
+  </div>
+</header>
+
+<style>
+.facts{background:var(--navy);color:#fff;padding:26px max(5vw,16px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}
+.facts span{color:#c3cbe0;font-size:15px}
+@media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="facts"><div class="wrap">
+  <div><b>Desde 2010</b><span>Fundada pelo Sr. Valmir</span></div>
+  <div><b>30+ anos</b><span>de experiência do fundador no setor industrial</span></div>
+  <div><b>Pioneira</b><span>em correias curvas no Nordeste</span></div>
+  <div><b>Recife · PE</b><span>Fábrica no bairro da Estância</span></div>
+</div></section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head p{max-width:48ch;color:var(--mut);font-size:17px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.tools input{flex:1 1 260px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);color:var(--ink);font:16px Barlow,sans-serif}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;padding:18px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.item svg{width:52px;height:52px;stroke:var(--navy);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .item svg{stroke:#8fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .item svg{stroke:#8fb0ff}}
+.item h3{font-size:20px}
+.item small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.item button{margin-top:10px;background:none;border:0;padding:6px 0;color:var(--red);font:700 15px Barlow,sans-serif;cursor:pointer}
+.item button:hover{text-decoration:underline}
+.empty{margin-top:22px;color:var(--mut)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="catalogo"><div class="wrap">
+  <div class="head">
+    <h2>Catálogo: encontre a sua correia.</h2>
+    <p>Cada item tem página própria no site novo, para aparecer no Google quando alguém busca exatamente isso.</p>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Buscar: curva, PVC, polia, nomex…" aria-label="Buscar no catálogo">
+    <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nada encontrado. Descreva a peça no orçamento que a equipe identifica para você.</p>
+</div></section>
+
+<style>
+.curvas{background:var(--navy);color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.curvas p{color:#d4dbea;font-size:17px;margin-top:16px}
+.draw{aspect-ratio:1/1;max-height:520px;width:100%;background:#0a1d42;border-radius:14px}
+.draw svg{width:100%;height:100%;display:block}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border:solid #ff4058;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band curvas" id="curvas"><div class="wrap split">
+  <div>
+    <h2>A curva que economiza espaço na sua fábrica.</h2>
+    <p>Correia curva leva o produto de uma linha para outra sem transferência, sem queda e sem tombar embalagem. A União Correias foi uma das primeiras empresas do Nordeste a fabricar.</p>
+    <ul class="ticks">
+      <li>Curvas de 45°, 90° e 180°, sob medida</li>
+      <li>Taliscas soldadas a ar quente ou reforçadas</li>
+      <li>PVC e PU para linha alimentícia</li>
+    </ul>
+    <a class="btn" style="margin-top:26px" href="#orcamento" data-pick="Correias curvas">Orçar correia curva →</a>
+  </div>
+  <div class="draw" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff10"/></pattern></defs>
+      <rect width="400" height="400" fill="url(#g)"/>
+      <path d="M60 400V230A170 170 0 0 0 230 60H400" fill="none" stroke="#5b6f96" stroke-width="128"/>
+      <path d="M60 400V230A170 170 0 0 0 230 60H400" fill="none" stroke="#d9dee8" stroke-width="112"/>
+      <path id="mid" d="M60 400V230A170 170 0 0 0 230 60H400" fill="none" stroke="#9aa6bb" stroke-width="112" stroke-dasharray="2 16"/>
+      <g fill="#c8102e"><rect x="40" y="320" width="40" height="28" rx="3"/><rect x="300" y="46" width="28" height="28" rx="3"/></g>
+      <path d="M60 400V230A170 170 0 0 0 230 60H400" fill="none" stroke="#0f2a5a" stroke-width="2" stroke-dasharray="8 8"/>
+      <text x="170" y="250" fill="#ffffffcc" font-family="Barlow" font-size="16">curva 90°</text>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.conf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);color:var(--ink);font:16px Barlow,sans-serif}
+.form textarea{min-height:96px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.msg{position:sticky;top:88px;background:#0b1730;color:#e8edf7;border-radius:14px;padding:22px}
+.msg h3{color:#fff}
+.bubble{margin-top:14px;background:#14532d;border-radius:12px 12px 12px 2px;padding:14px 16px;white-space:pre-wrap;font-size:15.5px;line-height:1.5}
+.msg .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ghost{background:transparent;border:1px solid #ffffff40}
+.ghost:hover{background:#ffffff14}
+@media(max-width:760px){.conf{grid-template-columns:minmax(0,1fr)}.msg{position:static}}
+@media(max-width:480px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="orcamento" style="background:var(--bg2)"><div class="wrap">
+  <div class="head">
+    <h2>Orçamento em 1 minuto, já com as medidas.</h2>
+    <p>O pedido chega no WhatsApp da fábrica organizado: tipo, medidas, aplicação e urgência. Menos ida e volta, resposta mais rápida.</p>
+  </div>
+  <div class="conf">
+    <form class="form" id="form">
+      <label class="full">Tipo de peça ou serviço<select id="tipo"></select></label>
+      <label class="full">Aplicação<div class="seg" id="apl"></div></label>
+      <label>Largura (mm)<input id="larg" type="number" inputmode="numeric" min="0" placeholder="ex.: 400"></label>
+      <label>Comprimento (mm)<input id="comp" type="number" inputmode="numeric" min="0" placeholder="ex.: 3200"></label>
+      <label>Quantidade<input id="qtd" type="number" inputmode="numeric" min="1" value="1"></label>
+      <label>Urgência<select id="urg"><option>Planejado</option><option>Esta semana</option><option>Linha parada agora</option></select></label>
+      <label class="full">Detalhes (material, emenda, foto da peça antiga…)<textarea id="obs" placeholder="ex.: correia PVC branca, emenda vulcanizada, esteira de 2 rolos"></textarea></label>
+      <label class="full">Seu nome e empresa<input id="nome" placeholder="ex.: Carlos, Frigorífico XYZ"></label>
+    </form>
+    <aside class="msg" aria-live="polite">
+      <h3>Prévia da mensagem</h3>
+      <div class="bubble" id="prev"></div>
+      <div class="row">
+        <a class="btn" id="wa" href="#" rel="noopener">Enviar pelo WhatsApp →</a>
+        <button class="btn ghost" id="copy" type="button">Copiar texto</button>
+      </div>
+      <p class="note" style="color:#a9b4cc;margin-top:12px">WhatsApp (81) 98859-5576. Fotos da peça podem ser mandadas na conversa.</p>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px}
+.route::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:4px;background:repeating-linear-gradient(90deg,var(--navy) 0 14px,#0000 14px 20px)}
+.stop{position:relative;padding-top:40px}
+.stop::before{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+.stop p{color:var(--mut);margin-top:8px}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr)}.route::before{left:11px;right:auto;top:12px;bottom:12px;width:4px;height:auto;background:repeating-linear-gradient(180deg,var(--navy) 0 14px,#0000 14px 20px)}.stop{padding:0 0 0 46px}}
+</style>
+<section class="band" id="como"><div class="wrap">
+  <h2>Do pedido à esteira rodando.</h2>
+  <div class="route">
+    <div class="stop"><h3>Medidas ou foto</h3><p>Pelo configurador, pelo WhatsApp ou com visita técnica na sua planta.</p></div>
+    <div class="stop"><h3>Orçamento claro</h3><p>Material, tipo de emenda e prazo definidos antes de começar.</p></div>
+    <div class="stop"><h3>Fabricação</h3><p>Corte, vulcanização, taliscas e acabamento na fábrica da Estância.</p></div>
+    <div class="stop"><h3>Entrega ou instalação</h3><p>Retirada, entrega ou instalação no local, conforme o serviço.</p></div>
+  </div>
+  <p style="margin-top:36px;font-size:18px;max-width:60ch"><strong>VAR da Indústria:</strong> revisão preventiva das correias para pegar o desgaste antes que ele pare a sua produção. <a href="#orcamento" data-pick="Revisão preventiva (VAR da Indústria)" style="color:var(--red);font-weight:700">Agendar revisão →</a></p>
+</div></section>
+
+<style>
+.ct{background:var(--red);color:#fff}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.ct dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:17px}
+.ct dt{font-weight:700}.ct dd{margin:0}
+.ct .btn{background:#08142c;font-size:18px;min-height:58px;padding:0 28px;margin-top:22px}
+.ct .btn:hover{background:#1b2d55}
+footer{padding:36px max(5vw,16px) 96px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px #0008}
+.fab svg{width:32px;height:32px;fill:#fff}
+@media(max-width:760px){.ct .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ct" id="contato"><div class="wrap">
+  <div>
+    <h2>Mande a medida ou a foto da correia gasta.</h2>
+    <a class="btn" href="https://wa.me/5581988595576" rel="noopener">WhatsApp (81) 98859-5576</a>
+  </div>
+  <dl>
+    <dt>Telefone</dt><dd>(81) 3249-4817</dd>
+    <dt>E-mail</dt><dd>contato@uniaocorreias.com.br</dd>
+    <dt>Endereço</dt><dd>Rua João Teixeira, 130, Estância, Recife - PE, 50771-405</dd>
+    <dt>Instagram</dt><dd><a href="https://www.instagram.com/uniao_correiasoficial/" rel="noopener">@uniao_correiasoficial</a></dd>
+  </dl>
+</div></section>
+
+<footer><div class="wrap">
+  <span><strong style="color:var(--ink)">União Correias Industriais</strong> · Correias, correntes, polias e revestimentos</span>
+  <span class="note">Demonstração criada por <strong>MetaSolutionsTI · Daniel Cavalcanti</strong></span>
+</div></footer>
+
+<a class="fab" href="https://wa.me/5581988595576" aria-label="Conversar no WhatsApp" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+{
+/* ===== Catálogo (itens tirados do site atual) ===== */
+const I={
+ belt:'<rect x="6" y="18" width="40" height="16" rx="8"/><circle cx="14" cy="26" r="4"/><circle cx="38" cy="26" r="4"/>',
+ curve:'<path d="M10 46V28A18 18 0 0 1 28 10H46"/><path d="M20 46V30a10 10 0 0 1 10-10h16"/>',
+ chain:'<rect x="4" y="20" width="16" height="12" rx="6"/><rect x="18" y="20" width="16" height="12" rx="6"/><rect x="32" y="20" width="16" height="12" rx="6"/>',
+ gear:'<circle cx="26" cy="26" r="9"/><path d="M26 6v6M26 40v6M6 26h6M40 26h6M12 12l4 4M36 36l4 4M12 40l4-4M36 16l4-4"/>',
+ roll:'<ellipse cx="12" cy="26" rx="6" ry="14"/><path d="M12 12h28M12 40h28"/><ellipse cx="40" cy="26" rx="6" ry="14"/>',
+ misc:'<path d="M10 8h32v36H10z"/><path d="M18 8v36M26 8v36M34 8v36"/>'
+};
+const C=[
+ ['Correia transportadora em PVC e PU','Aberta ou fechada; vulcanizada ou com grampos','Correias','belt'],
+ ['Correias planas transportadoras','Com ou sem emendas','Correias','belt'],
+ ['Correias sincronizadas','Transmissão com precisão de passo','Correias','belt'],
+ ['Correias redondas (Polycord)','Poliuretano ou borracha','Correias','belt'],
+ ['Correia com revestimento de espuma','Para produtos delicados','Correias','belt'],
+ ['Correias em V','Lisa, dentada, geminada e poly V','Correias','belt'],
+ ['Correias fechadas','Com emenda em V ou sem emenda','Correias','belt'],
+ ['Correia transportadora de borracha','Serviço pesado','Correias','belt'],
+ ['Correias curvas','45°, 90° e 180° sob medida','Correias','curve'],
+ ['Correia com borda sanfonada','Para transporte inclinado','Correias','belt'],
+ ['Nacionalização de correias','Substituta nacional para correia importada','Correias','belt'],
+ ['Tapetes para esteira ergométrica','Academias e condomínios','Correias','belt'],
+ ['Correntes de transmissão','Simples, dupla ou tripla','Correntes e engrenagens','chain'],
+ ['Correntes transportadoras','Aço inox, poliacetal e polipropileno; reta ou curva','Correntes e engrenagens','chain'],
+ ['Emendas e reduções para correntes','Peças de ligação','Correntes e engrenagens','chain'],
+ ['Engrenagens','Nylon ou ferro fundido','Correntes e engrenagens','gear'],
+ ['Polias','Para correias planas, em V e sincronizadas','Correntes e engrenagens','gear'],
+ ['Revestimento de rolos e cilindros','Recuperação e aderência','Revestimentos','roll'],
+ ['Revestimento Nomex','Resistente a altas temperaturas','Revestimentos','roll'],
+ ['Perfil de proteção e desgaste','PEAD ou UHMW','Revestimentos','misc'],
+ ['Revisão preventiva (VAR da Indústria)','Evita prejuízo e mantém a produção rodando','Serviços e outros','gear'],
+ ['Consertos e vulcanizações','Prestação de serviço','Serviços e outros','belt'],
+ ['Cortinas de PVC polar','Para câmara fria','Serviços e outros','misc'],
+ ['Fitas de algodão','Uso industrial','Serviços e outros','misc'],
+ ['Grampos e equipamentos','Para emenda mecânica','Serviços e outros','misc'],
+ ['Mangueiras de sucção','Uso industrial','Serviços e outros','misc']
+];
+const cats=['Todos',...new Set(C.map(c=>c[2]))];let cat='Todos';
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q'),empty=document.getElementById('empty');
+chips.innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function drawCat(){
+  const t=norm(q.value.trim());
+  const list=C.filter(c=>(cat==='Todos'||c[2]===cat)&&(!t||norm(c[0]+' '+c[1]).includes(t)));
+  grid.innerHTML=list.map(c=>`<article class="item"><svg viewBox="0 0 52 52" aria-hidden="true">${I[c[3]]}</svg><div><h3>${c[0]}</h3><small>${c[1]}</small><button type="button" data-pick="${c[0]}">Orçar este item →</button></div></article>`).join('');
+  empty.hidden=list.length>0;
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCat()});
+q.addEventListener('input',drawCat);drawCat();
+
+/* ===== Configurador de orçamento ===== */
+const tipo=document.getElementById('tipo'),apl=document.getElementById('apl'),prev=document.getElementById('prev'),wa=document.getElementById('wa');
+tipo.innerHTML=C.map(c=>`<option>${c[0]}</option>`).join('')+'<option>Outro / não sei identificar</option>';
+const apls=['Alimentício','Frigorífico','Embalagens','Mineração','Academia','Outro'];let ap='Alimentício';
+apl.innerHTML=apls.map(a=>`<button type="button" aria-pressed="${a===ap}">${a}</button>`).join('');
+apl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ap=b.textContent;apl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
+const v=id=>document.getElementById(id).value.trim();
+function upd(){
+  const L=[`Olá, União Correias! Quero um orçamento:`,``,`• Peça: ${tipo.value}`,`• Aplicação: ${ap}`];
+  if(v('larg')||v('comp'))L.push(`• Medidas: ${v('larg')||'?'} mm x ${v('comp')||'?'} mm`);
+  L.push(`• Quantidade: ${v('qtd')||1}`,`• Urgência: ${v('urg')}`);
+  if(v('obs'))L.push(`• Detalhes: ${v('obs')}`);
+  if(v('nome'))L.push(``,`${v('nome')}`);
+  const m=L.join('\n');prev.textContent=m;wa.href='https://wa.me/5581988595576?text='+encodeURIComponent(m);
+}
+document.getElementById('form').addEventListener('input',upd);
+document.getElementById('form').addEventListener('submit',e=>e.preventDefault());
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(prev.textContent);e.target.textContent='Copiado ✓'}catch{e.target.textContent='Selecione e copie'}setTimeout(()=>e.target.textContent='Copiar texto',1800)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const n=b.dataset.pick;[...tipo.options].forEach(o=>{if(o.text===n)tipo.value=n});upd();if(b.tagName==='BUTTON')document.getElementById('orcamento').scrollIntoView({behavior:'smooth'})});
+upd();
+
+/* ===== Vídeo contínuo: toca sozinho, sem som, em loop com fade suave =====
+   As legendas trocam conforme o tempo do vídeo (0–2,7 s, 2,7–5,4 s, 5,4–8 s). */
+const vid=document.getElementById('vid'),fade=document.getElementById('fade'),caps=[...document.querySelectorAll('.cap')],dots=[...document.querySelectorAll('.dots i')],pb=document.getElementById('pause');
+let cur=0;
+function show(i){if(i===cur)return;cur=i;caps.forEach((c,j)=>c.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i))}
+vid.addEventListener('timeupdate',()=>{const d=vid.duration||8,t=vid.currentTime;show(Math.min(2,Math.floor(t/d*3)));fade.style.opacity=t>d-.5?.85:0});
+vid.addEventListener('ended',()=>{vid.currentTime=0;vid.play().catch(()=>{})});
+pb.addEventListener('click',()=>{if(vid.paused){vid.play().catch(()=>{});pb.textContent='Pausar vídeo'}else{vid.pause();pb.textContent='Tocar vídeo'}});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){document.querySelectorAll('.stage video').forEach(v=>v.pause());pb.textContent='Tocar vídeo'}
+}
+</script>
+</body>
+</html>
